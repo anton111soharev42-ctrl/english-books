@@ -42,6 +42,17 @@ textarea{display:block;width:100%;resize:none;border:0;border-bottom:2px solid v
 .nx{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:40px;border-top:1px solid var(--ln);padding-top:16px}.nx button{min-height:56px;font-weight:600;color:var(--ct);line-height:1.3}.nx small{display:block;color:var(--mut);font-weight:400;font-size:14px}.nx button:last-child{text-align:end;grid-column:2}
 /* search */
 #q{width:100%;min-height:52px;border:2px solid var(--ln);border-radius:10px;background:var(--bg);padding:8px 16px;font-size:18px}.hit{display:block;width:100%;padding:14px 0;border-bottom:1px solid var(--ln)}.hit b{color:var(--ct);font-size:14px;display:block}mark{background:light-dark(#ffe680,#6b5800);color:inherit;border-radius:2px}
+/* motion: deeper slides in from the right, back from the left, siblings rise in turn */
+:root{--ease:cubic-bezier(.2,.8,.2,1)}body{-webkit-tap-highlight-color:transparent}
+@keyframes inR{from{opacity:0;transform:translateX(28px)}}@keyframes inL{from{opacity:0;transform:translateX(-28px)}}@keyframes rise{from{opacity:0;transform:translateY(12px)}}@keyframes fade{from{opacity:0}}@keyframes hl{0%,30%{box-shadow:0 0 0 6px light-dark(#ffe680,#6b5800)}100%{box-shadow:0 0 0 0 transparent}}
+#v[data-d=f]>.col,#v[data-d=f] .pg{animation:inR .34s var(--ease) backwards}#v[data-d=b]>.col,#v[data-d=b] .pg{animation:inL .34s var(--ease) backwards}#v[data-d=n]>.col,#v[data-d=n] .pg{animation:fade .25s ease backwards}
+#v[data-u] .idx{animation:fade .3s ease backwards}
+#v[data-d=f] :is(.bk,.res,.ur,.ul h2){animation:rise .42s var(--ease) backwards;animation-delay:calc(var(--i,0)*35ms + 60ms)}
+.hit{animation:fade .25s ease backwards}.w .ans{animation:rise .3s var(--ease) backwards}.tx mark{animation:hl 1.6s ease .3s}
+#ttl.ch{animation:fade .3s ease}
+button{transition:background-color .2s,color .2s,transform .18s var(--ease),box-shadow .2s}button:active{transform:scale(.97)}.idx button:active,.ib:active{transform:scale(.92)}
+.bk{transition:transform .18s var(--ease),box-shadow .25s}@media(hover:hover){.bk:hover{box-shadow:0 6px 18px #0000002a;transform:translateY(-2px)}.bk:active{transform:scale(.98)}}
+.gap,textarea{transition:border-color .2s,background-color .2s}.gap:focus,textarea:focus{border-bottom-color:var(--ct)}#q{transition:border-color .2s}#q:focus{border-color:var(--ct)}
 </style></head><body>
 <header><button class="ib" id="back" aria-label="Назад" hidden><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><div id="ttl">Учебники английского</div>
 <button class="ib sizes" id="sm" aria-label="Уменьшить текст" hidden><small>А</small></button><button class="ib sizes" id="lg" aria-label="Увеличить текст" hidden><span>А</span></button>
@@ -54,7 +65,10 @@ const ls={get(k,d){try{return JSON.parse(localStorage.getItem('tb-'+k))??d}catch
 const ios=/iPhone|iPad|iPod/.test(navigator.userAgent)&&!navigator.standalone;
 const D={},load=id=>D[id]??=fetch(id+'.json').then(r=>{if(!r.ok)throw 0;return r.json()}).catch(e=>{delete D[id];throw e});
 const uname=u=>u.id[0]=='i'?'Introduction '+u.id[1]:'Unit '+u.id,num=s=>/^\d+$/.test(s.label),sname=s=>num(s)?'Exercise '+s.label:s.label;
-const go=h=>{location.hash=h},pos={};let cur='',seq=0,mark='',memory={};
+const go=h=>{location.hash=h},pos={};let at=null;
+/* direction of a move: [depth, unit, section] compared in order; deeper or later slides in from the right */
+const move=n=>{const p=at;at=n;let d=p?'n':'f';if(p)for(let j=0;j<Math.max(n.length,p.length);j++){const a=n[j]??-1,b=p[j]??-1;if(a!=b){d=a>b?'f':'b';break}}$('#v').dataset.d=d};
+const stag=()=>$$('#v :is(.bk,.res,.ur,.ul h2)').forEach((e,j)=>e.style.setProperty('--i',Math.min(j,14)));let cur='',seq=0,mark='',memory={};
 /* answers: browser copy plus the person's private cloud copy */
 let col=null;const ready=(async()=>{try{const c=window.claude;if(!c?.use)return;const [db,user]=await Promise.all([c.use('db'),c.use('user')]);const id=db&&user&&await user.id();if(id)col=db.collection('data/users/'+id)}catch(e){}})();
 const getA=k=>memory[k]??=ls.get('a-'+k,{t:0,v:{}});
@@ -62,7 +76,7 @@ const busy={},dirty={},tm={};
 async function push(k){if(!col)return;if(busy[k]){dirty[k]=1;return}busy[k]=1;try{await col.doc(k).set({t:getA(k).t,v:getA(k).v})}catch(e){}busy[k]=0;if(dirty[k]){dirty[k]=0;push(k)}}
 function put(k,f,val){const a=getA(k);if(val)a.v[f]=val;else delete a.v[f];a.t=Date.now();ls.set('a-'+k,a);clearTimeout(tm[k]);tm[k]=setTimeout(()=>push(k),900)}
 async function pull(k,fill){await ready;if(!col)return;try{const s=await col.doc(k).get(),r=typeof s.data=='function'?s.data():s.data,a=getA(k);if(r&&r.t>a.t){memory[k]={t:r.t,v:{...r.v}};ls.set('a-'+k,memory[k]);fill()}else if(a.t&&(!r||a.t>r.t))push(k)}catch(e){}}
-function bar(t,back,read){$('#ttl').textContent=t;$('#back').hidden=back==null;$('#back').onclick=()=>go(back);$('#sm').hidden=$('#lg').hidden=!read}
+function bar(t,back,read){const T=$('#ttl');if(T.textContent!=t){T.textContent=t;T.classList.remove('ch');void T.offsetWidth;T.classList.add('ch')}$('#back').hidden=back==null;$('#back').onclick=()=>go(back);$('#sm').hidden=$('#lg').hidden=!read}
 let fs=ls.get('fs',18);const size=d=>{fs=Math.min(26,Math.max(15,fs+d));document.documentElement.style.setProperty('--fs',fs+'px');ls.set('fs',fs)};size(0);
 $('#sm').onclick=()=>size(-1);$('#lg').onclick=()=>size(1);$('#find').onclick=()=>go('search');
 async function route(){
@@ -73,16 +87,16 @@ async function route(){
  if(my!=seq)return;const un=d.units.find(x=>x.id==u);un?read(bk,d,un,+s||0):contents(bk,d);
 }
 let scrollPos=0;addEventListener('scroll',()=>{scrollPos=scrollY},{passive:true});
-function home(){bar('Учебники английского',null);const l=ls.get('last',null),k=l&&B.find(b=>b.id==l.b);
- $('#v').innerHTML=`<div class="col"><h1 tabindex="-1">Выбери учебник</h1>${k?`<button class="res ${k.id}" data-go="${esc(l.h)}"><span>Продолжить<b>${esc(l.t)}</b></span><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>`:''}${B.map(b=>`<button class="bk ${b.id}" data-go="${b.id}"><b>${b.n}</b><span>${b.d}</span><span>${b.c} юнитов</span></button>`).join('')}${ios?'<p class="mut" style="padding-top:12px">Чтобы поставить на айфон: в Safari нажми «Поделиться», затем «На экран „Домой“». Приложение будет открываться с иконки и работать без интернета.</p>':''}</div>`;scrollTo(0,0)}
-function contents(b,d){bar(b.n,'');let p='';$('#v').innerHTML=`<div class="col ul"><h1 tabindex="-1" style="margin-bottom:8px">${b.n}</h1>${d.units.map(u=>{const n=u.sections.filter(s=>s.k=='ex'&&s.label!='Practise').length,w=/^\d+$/.test(u.id);let h='';if(u.part!=p){p=u.part;h=`<h2>${p}. ${b.p[p]}</h2>`}return h+`<button class="ur" data-go="${b.id}-${u.id}"><i>${w?u.id:'Intro'}</i><b>${esc(u.title)}<span>${n?'Упражнений: '+n:'Только '+(b.id=='g3'?'теория':'текст')}</span></b></button>`}).join('')}</div>`;$$('.ur i').forEach(i=>{if(i.textContent=='Intro')i.style.fontSize='16px'});scrollTo(0,pos[b.id]||0);cur=b.id}
+function home(){bar('Учебники английского',null);move([0]);$('#v').removeAttribute('data-u');const l=ls.get('last',null),k=l&&B.find(b=>b.id==l.b);
+ $('#v').innerHTML=`<div class="col"><h1 tabindex="-1">Выбери учебник</h1>${k?`<button class="res ${k.id}" data-go="${esc(l.h)}"><span>Продолжить<b>${esc(l.t)}</b></span><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>`:''}${B.map(b=>`<button class="bk ${b.id}" data-go="${b.id}"><b>${b.n}</b><span>${b.d}</span><span>${b.c} юнитов</span></button>`).join('')}${ios?'<p class="mut" style="padding-top:12px">Чтобы поставить на айфон: в Safari нажми «Поделиться», затем «На экран „Домой“». Приложение будет открываться с иконки и работать без интернета.</p>':''}</div>`;stag();scrollTo(0,0)}
+function contents(b,d){bar(b.n,'');move([1]);$('#v').removeAttribute('data-u');let p='';$('#v').innerHTML=`<div class="col ul"><h1 tabindex="-1" style="margin-bottom:8px">${b.n}</h1>${d.units.map(u=>{const n=u.sections.filter(s=>s.k=='ex'&&s.label!='Practise').length,w=/^\d+$/.test(u.id);let h='';if(u.part!=p){p=u.part;h=`<h2>${p}. ${b.p[p]}</h2>`}return h+`<button class="ur" data-go="${b.id}-${u.id}"><i>${w?u.id:'Intro'}</i><b>${esc(u.title)}<span>${n?'Упражнений: '+n:'Только '+(b.id=='g3'?'теория':'текст')}</span></b></button>`}).join('')}</div>`;$$('.ur i').forEach(i=>{if(i.textContent=='Intro')i.style.fontSize='16px'});stag();scrollTo(0,pos[b.id]||0);cur=b.id}
 function read(b,d,u,i){
  i=Math.min(i,u.sections.length-1);const s=u.sections[i],k=b.id+'-'+u.id,h=k+'-'+i,ui=d.units.indexOf(u);cur=h;bar(uname(u)+'. '+u.title,b.id,1);
  ls.set('last',{b:b.id,h,t:`${b.n}, ${uname(u)}, ${sname(s)}`});
  const pv=i?[k+'-'+(i-1),sname(u.sections[i-1])]:null,nu=d.units[ui+1],nx=i<u.sections.length-1?[k+'-'+(i+1),sname(u.sections[i+1])]:nu?[b.id+'-'+nu.id,uname(nu)+'. '+nu.title]:null;
- const ox=$('.idx')?.dataset.k==k?[$('.idx').scrollLeft,$('.idx').scrollTop]:[0,0];
+ const same=$('.idx')?.dataset.k==k,ox=same?[$('.idx').scrollLeft,$('.idx').scrollTop]:[0,0];move([2,ui,i]);$('#v').toggleAttribute('data-u',!same);
  $('#v').innerHTML=`<div class="rd"><nav class="idx" data-k="${k}" aria-label="Разделы юнита">${u.sections.map((x,j)=>`<button data-go="${k}-${j}" ${j==i?'aria-current="page"':''} aria-label="${esc(sname(x))}">${num(x)?x.label:esc(x.label)}${x.task?`<small>${esc(x.task)}</small>`:''}</button>`).join('')}</nav><article class="pg"><h1 tabindex="-1">${esc(sname(s))}</h1><p class="sub">${uname(u)}. ${esc(u.title)}</p>${s.lines||s.audio?`<div class="tl">${s.lines?'<button class="bt" id="wr"></button>':''}${s.audio?'<span class="mut">Аудиозаписи в файле учебника нет</span>':''}</div>`:''}<div class="tx">${s.html}</div><div class="nx">${pv?`<button data-go="${pv[0]}"><small>Назад</small>${esc(pv[1])}</button>`:''}${nx?`<button data-go="${nx[0]}"><small>Дальше</small>${esc(nx[1])}</button>`:''}</div></article></div>`;
- const ix=$('.idx'),a=$('.idx [aria-current]');ix.scrollLeft=ox[0];ix.scrollTop=ox[1];const r=a.getBoundingClientRect(),R=ix.getBoundingClientRect();if(r.left<R.left||r.right>R.right)ix.scrollLeft+=r.left-R.left-R.width/2+r.width/2;if(r.bottom>R.bottom||r.top<R.top)ix.scrollTop+=r.top-R.top-R.height/2;
+ const ix=$('.idx'),a=$('.idx [aria-current]');ix.scrollLeft=ox[0];ix.scrollTop=ox[1];const r=a.getBoundingClientRect(),R=ix.getBoundingClientRect();const sm=same&&!matchMedia('(prefers-reduced-motion:reduce)').matches?'smooth':'instant';if(r.left<R.left||r.right>R.right)ix.scrollBy({left:r.left-R.left-R.width/2+r.width/2,behavior:sm});if(r.bottom>R.bottom||r.top<R.top)ix.scrollBy({top:r.top-R.top-R.height/2,behavior:sm});
  const tx=$('.tx'),W=on=>{tx.classList.toggle('w',on);const w=$('#wr');if(w){w.textContent=on?'Скрыть строки для ответов':'Писать ответы здесь';w.setAttribute('aria-pressed',on)}};
  const fit=e=>{if(e.tagName=='TEXTAREA'&&!CSS.supports('field-sizing','content')&&e.offsetParent){e.style.height='auto';e.style.height=e.scrollHeight+'px'}};
  const fill=()=>{if(cur!=h)return;const v=getA(k).v;let any=0;tx.querySelectorAll('[data-a]').forEach(e=>{const x=v[i+'_'+e.dataset.a]||'';if(document.activeElement!=e)e.value=x;if(x&&e.classList.contains('ans'))any=1});if(any)W(true);tx.querySelectorAll('textarea').forEach(fit)};
@@ -92,13 +106,13 @@ function read(b,d,u,i){
  scrollTo(0,pos[h]||0);
 }
 let lastQ='';
-function search(){bar('Поиск','');$('#v').innerHTML=`<div class="col"><h1 class="mut" style="font-size:20px;margin-bottom:10px" tabindex="-1">По всем трём учебникам</h1><input id="q" type="search" aria-label="Что найти" placeholder="Например, would rather или ипотека"><p id="st" class="mut" style="padding:14px 0 4px" aria-live="polite"></p><div id="hs"></div></div>`;scrollTo(0,0);
+function search(){bar('Поиск','');move([1]);$('#v').removeAttribute('data-u');$('#v').innerHTML=`<div class="col"><h1 class="mut" style="font-size:20px;margin-bottom:10px" tabindex="-1">По всем трём учебникам</h1><input id="q" type="search" aria-label="Что найти" placeholder="Например, would rather или ипотека"><p id="st" class="mut" style="padding:14px 0 4px" aria-live="polite"></p><div id="hs"></div></div>`;scrollTo(0,0);
  const q=$('#q');q.value=lastQ;let t,ix;const run=async()=>{lastQ=q.value;const m=q.value.trim().toLowerCase();if(m.length<2){$('#st').textContent='';$('#hs').innerHTML='';return}
   try{ix??=(await Promise.all(B.map(async b=>(b.ix??=(await load(b.id)).units.flatMap(u=>u.sections.map((s,i)=>({b,u,s,h:b.id+'-'+u.id+'-'+i,t:new DOMParser().parseFromString(s.html.replace(/<\/(p|li|h3|td|th)>|<span class="ru">/g,' $&'),'text/html').body.textContent.replace(/\s+/g,' ')}))))))).flat()}catch(e){$('#st').textContent='Учебники не загрузились. Проверь интернет и повтори поиск.';return}
   if(!$('#hs')||lastQ.trim().toLowerCase()!=m)return;const r=ix.map(x=>[x,x.t.toLowerCase().indexOf(m)]).filter(x=>x[1]>=0);$('#st').textContent=r.length?`Найдено разделов: ${r.length}${r.length>60?', показаны первые 60':''}`:'Ничего не нашлось. Попробуй другое слово или его часть.';
   $('#hs').innerHTML=r.slice(0,60).map(([x,p])=>`<button class="hit ${x.b.id}" data-go="${x.h}" data-m="1"><b>${x.b.n}, ${uname(x.u)}, ${esc(sname(x.s))}</b>${p>50?'…':''}${esc(x.t.slice(Math.max(0,p-50),p))}<mark>${esc(x.t.slice(p,p+m.length))}</mark>${esc(x.t.slice(p+m.length,p+m.length+90))}…</button>`).join('')};
  q.oninput=()=>{clearTimeout(t);t=setTimeout(run,200)};q.focus();run()}
-document.addEventListener('click',e=>{const t=e.target.closest('[data-go]');if(!t)return;if(t.dataset.m){mark=lastQ.trim();delete pos[t.dataset.go]}go(t.dataset.go)});
+document.addEventListener('touchstart',()=>{},{passive:true});document.addEventListener('click',e=>{const t=e.target.closest('[data-go]');if(!t)return;if(t.dataset.m){mark=lastQ.trim();delete pos[t.dataset.go]}go(t.dataset.go)});
 addEventListener('hashchange',()=>route().then?.(()=>{if(location.hash!='#search')$('#v h1')?.focus({preventScroll:true})}));route();
 if('serviceWorker'in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});navigator.storage?.persist?.().catch?.(()=>{});
 }</script></body></html>

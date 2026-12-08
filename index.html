@@ -47,7 +47,7 @@ textarea{display:block;width:100%;resize:none;border:0;border-bottom:2px solid v
 @keyframes inR{from{opacity:0;transform:translateX(28px)}}@keyframes inL{from{opacity:0;transform:translateX(-28px)}}@keyframes rise{from{opacity:0;transform:translateY(12px)}}@keyframes fade{from{opacity:0}}@keyframes hl{0%,30%{box-shadow:0 0 0 6px light-dark(#ffe680,#6b5800)}100%{box-shadow:0 0 0 0 transparent}}
 #v[data-d=f]>.col,#v[data-d=f] .pg{animation:inR .34s var(--ease) backwards}#v[data-d=b]>.col,#v[data-d=b] .pg{animation:inL .34s var(--ease) backwards}#v[data-d=n]>.col,#v[data-d=n] .pg{animation:fade .25s ease backwards}
 #v[data-u] .idx{animation:fade .3s ease backwards}
-#v[data-d=f] :is(.bk,.res,.ur,.ul h2){animation:rise .42s var(--ease) backwards;animation-delay:calc(var(--i,0)*35ms + 60ms)}
+#v[data-d=f] :is(.bk,.res,.lb,.ur,.ul h2){animation:rise .42s var(--ease) backwards;animation-delay:calc(var(--i,0)*35ms + 60ms)}
 .hit{animation:fade .25s ease backwards}.w .ans{animation:rise .3s var(--ease) backwards}.tx mark{animation:hl 1.6s ease .3s}
 #ttl.ch{animation:fade .3s ease}
 button{transition:background-color .2s,color .2s,transform .18s var(--ease),box-shadow .2s}button:active{transform:scale(.97)}.idx button:active,.ib:active{transform:scale(.92)}
@@ -58,6 +58,22 @@ button{transition:background-color .2s,color .2s,transform .18s var(--ease),box-
 .pg{touch-action:pan-y}
 @keyframes pop{from{transform:scale(0)}}.idx button.dn::after{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--ct);margin-inline-start:6px;vertical-align:2px;animation:pop .35s var(--ease)}.idx [aria-current].dn::after{background:#fff}
 @keyframes grow{from{transform:scaleX(0)}}.pb{height:4px;background:var(--ln);border-radius:2px;margin-top:8px;overflow:hidden;max-width:220px}.pb>div{height:100%;background:var(--c);border-radius:2px;transform-origin:left;animation:grow .8s var(--ease) .25s backwards}
+/* verb lab */
+.lab{--c:#0b7a5b;--ct:light-dark(#0b7a5b,#6fd6b2)}
+.lb{display:block;width:100%;padding:18px 20px;margin-top:4px;border-radius:10px;border:2px dashed color-mix(in srgb,var(--c) 45%,transparent)}.lb b{display:block;font-size:22px;color:var(--ct)}.lb span{display:block;margin-top:4px;color:var(--mut)}
+.col.lab{padding-top:0}
+.stage{position:sticky;top:56px;z-index:3;background:var(--bg);margin-inline:-20px;padding:18px 20px 12px;border-bottom:1px solid var(--ln)}
+.sent{position:relative;perspective:600px;font:600 clamp(24px,7vw,34px)/1.45 Literata,Georgia,serif;min-height:2.9em;display:flex;flex-wrap:wrap;gap:.12em .28em;align-content:flex-start}
+.tk{display:inline-block;border-radius:8px;padding:0 .18em;white-space:nowrap}.tk.aux{background:color-mix(in srgb,var(--c) 16%,transparent);color:var(--ct)}.tk.main{background:var(--c);color:#fff}.tk.not{color:light-dark(#b3202c,#ff949b);background:light-dark(#b3202c1a,#ff949b22)}.tk.by{color:var(--mut);font-weight:400;font-style:italic}.tk.gh{position:absolute;pointer-events:none;margin:0}
+.fx{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-top:10px;font-size:14px;font-weight:600}.fx i{font-style:normal;color:var(--mut)}.fk{padding:2px 9px;border-radius:6px;background:var(--sf);animation:fade .3s ease backwards}.fk.aux{color:var(--ct)}.fk.main{background:var(--c);color:#fff}.fk.not{color:light-dark(#b3202c,#ff949b)}
+#tl{width:100%;max-width:440px;height:auto;margin-top:6px;stroke-width:2}#tl text{fill:var(--mut);stroke:none;font:12px "Golos Text",sans-serif;text-anchor:middle}#tl .ax{stroke:var(--mut)}#tl .now{stroke:var(--ink)}#tl .ref{stroke:var(--mut);stroke-dasharray:3 3}
+#tl .act path{stroke:var(--ct);stroke-width:3.5;stroke-dasharray:1;animation:draw .7s var(--ease) backwards}#tl .act circle{fill:var(--ct);stroke:none;transform-box:fill-box;transform-origin:center;animation:pop .4s var(--ease) backwards}@keyframes draw{from{stroke-dashoffset:1}}
+#hint{font-size:15px;color:var(--mut);min-height:1.5em}#hint .warn{color:light-dark(#9a5b00,#f2c46d)}
+.ctl{padding-top:16px;display:grid;gap:14px}.fl{display:grid;grid-template-columns:1fr 1fr;gap:10px}.fl label,.sg>span{display:grid;gap:4px;font-size:13px;color:var(--mut);font-weight:600}.sg>span{display:block;margin-bottom:4px}
+.fl input{min-height:46px;border:2px solid var(--ln);border-radius:10px;background:var(--bg);padding:6px 12px;font-size:17px;color:var(--ink);font-weight:500;transition:border-color .2s}.fl input:focus{border-color:var(--ct);outline:0}
+.chips{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;margin-inline:-20px;padding-inline:20px}.chips::-webkit-scrollbar{display:none}.chips button{flex:none;padding:6px 14px;min-height:36px;border-radius:18px;background:var(--sf);font-weight:600;font-size:14px}
+.seg{position:relative;display:flex;background:var(--sf);border-radius:12px;padding:3px}.seg button{position:relative;z-index:1;flex:1;min-height:42px;border-radius:9px;font-weight:600;font-size:14px;text-align:center;padding:0 4px;color:var(--mut)}.seg button[aria-pressed=true]{color:var(--ct)}
+.seg>i{position:absolute;left:0;top:3px;bottom:3px;border-radius:9px;background:var(--bg);box-shadow:0 1px 4px #00000026}.seg.on>i{transition:transform .35s var(--ease),width .35s var(--ease)}
 </style></head><body>
 <header><button class="ib" id="back" aria-label="Назад" hidden><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><div id="ttl">Учебники английского</div>
 <button class="ib sizes" id="sm" aria-label="Уменьшить текст" hidden><small>А</small></button><button class="ib sizes" id="lg" aria-label="Увеличить текст" hidden><span>А</span></button>
@@ -73,7 +89,7 @@ const uname=u=>u.id[0]=='i'?'Introduction '+u.id[1]:'Unit '+u.id,num=s=>/^\d+$/.
 const go=h=>{location.hash=h},pos={};let at=null;
 /* direction of a move: [depth, unit, section] compared in order; deeper or later slides in from the right */
 const move=n=>{const p=at;at=n;let d=p?'n':'f';if(p)for(let j=0;j<Math.max(n.length,p.length);j++){const a=n[j]??-1,b=p[j]??-1;if(a!=b){d=a>b?'f':'b';break}}$('#v').dataset.d=d};
-const stag=()=>$$('#v :is(.bk,.res,.ur,.ul h2)').forEach((e,j)=>e.style.setProperty('--i',Math.min(j,14)));let cur='',seq=0,mark='',memory={};
+const stag=()=>$$('#v :is(.bk,.res,.lb,.ur,.ul h2)').forEach((e,j)=>e.style.setProperty('--i',Math.min(j,14)));let cur='',seq=0,mark='',memory={};
 /* answers: browser copy plus the person's private cloud copy */
 let col=null;const ready=(async()=>{try{const c=window.claude;if(!c?.use)return;const [db,user]=await Promise.all([c.use('db'),c.use('user')]);const id=db&&user&&await user.id();if(id)col=db.collection('data/users/'+id)}catch(e){}})();
 const getA=k=>memory[k]??=ls.get('a-'+k,{t:0,v:{}});
@@ -87,13 +103,13 @@ $('#sm').onclick=()=>size(-1);$('#lg').onclick=()=>size(1);$('#find').onclick=()
 async function route(){
  if(cur)pos[cur]=scrollPos;const my=++seq,h=location.hash.slice(1),[b,u,s]=h.split('-'),bk=B.find(x=>x.id==b);cur='';
  document.body.className=bk?bk.id:'';
- if(h=='search')return search();if(!bk)return home();
+ if(h=='search')return search();if(h=='lab')return lab();if(!bk)return home();
  let d;try{d=await load(bk.id)}catch(e){if(my==seq){bar(bk.n,'');$('#v').innerHTML='<div class="col"><p style="margin-bottom:16px">Учебник не загрузился. Проверь интернет и попробуй ещё раз.</p><button class="bt" id="re">Загрузить снова</button></div>';$('#re').onclick=route}return}
  if(my!=seq)return;const un=d.units.find(x=>x.id==u);un?read(bk,d,un,+s||0):contents(bk,d);
 }
 let scrollPos=0;addEventListener('scroll',()=>{scrollPos=scrollY},{passive:true});
 function home(){bar('Учебники английского',null);move([0]);$('#v').removeAttribute('data-u');const l=ls.get('last',null),k=l&&B.find(b=>b.id==l.b);
- $('#v').innerHTML=`<div class="col"><h1 tabindex="-1">Выбери учебник</h1>${k?`<button class="res ${k.id}" data-go="${esc(l.h)}"><span>Продолжить<b>${esc(l.t)}</b></span><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>`:''}${B.map(b=>`<button class="bk ${b.id}" data-go="${b.id}"><b>${b.n}</b><span>${b.d}</span><span>${b.c} юнитов</span></button>`).join('')}${ios?'<p class="mut" style="padding-top:12px">Чтобы поставить на айфон: в Safari нажми «Поделиться», затем «На экран „Домой“». Приложение будет открываться с иконки и работать без интернета.</p>':''}</div>`;stag();scrollTo(0,0)}
+ $('#v').innerHTML=`<div class="col"><h1 tabindex="-1">Выбери учебник</h1>${k?`<button class="res ${k.id}" data-go="${esc(l.h)}"><span>Продолжить<b>${esc(l.t)}</b></span><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>`:''}${B.map(b=>`<button class="bk ${b.id}" data-go="${b.id}"><b>${b.n}</b><span>${b.d}</span><span>${b.c} юнитов</span></button>`).join('')}<button class="lb lab" data-go="lab"><b>Конструктор глагола</b><span>Время, вид, залог, вопрос: собери любую форму и посмотри, как она устроена</span></button>${ios?'<p class="mut" style="padding-top:12px">Чтобы поставить на айфон: в Safari нажми «Поделиться», затем «На экран „Домой“». Приложение будет открываться с иконки и работать без интернета.</p>':''}</div>`;stag();scrollTo(0,0)}
 function contents(b,d){bar(b.n,'');move([1]);$('#v').removeAttribute('data-u');let p='';$('#v').innerHTML=`<div class="col ul"><h1 tabindex="-1" style="margin-bottom:8px">${b.n}</h1>${d.units.map(u=>{const ex=u.sections.map((s,j)=>s.k=='ex'&&s.label!='Practise'?j:-1).filter(j=>j>=0),n=ex.length,av=getA(b.id+'-'+u.id).v,dn=ex.filter(j=>Object.keys(av).some(x=>av[x]&&x.startsWith(j+'_'))).length,w=/^\d+$/.test(u.id);let h='';if(u.part!=p){p=u.part;h=`<h2>${p}. ${b.p[p]}</h2>`}return h+`<button class="ur" data-go="${b.id}-${u.id}"><i>${w?u.id:'Intro'}</i><b>${esc(u.title)}<span>${n?'Упражнений: '+n+(dn?' · заполнено '+dn:''):'Только '+(b.id=='g3'?'теория':'текст')}</span>${dn?`<div class="pb"><div style="width:${dn/n*100}%"></div></div>`:''}</b></button>`}).join('')}</div>`;$$('.ur i').forEach(i=>{if(i.textContent=='Intro')i.style.fontSize='16px'});stag();scrollTo(0,pos[b.id]||0);cur=b.id}
 function read(b,d,u,i){
  i=Math.min(i,u.sections.length-1);const s=u.sections[i],k=b.id+'-'+u.id,h=k+'-'+i,ui=d.units.indexOf(u);cur=h;bar(uname(u)+'. '+u.title,b.id,1);
@@ -110,6 +126,55 @@ function read(b,d,u,i){
  if(mark){const m=mark.toLowerCase();mark='';const t=document.createTreeWalker(tx,4);let n;while(n=t.nextNode()){const p=n.data.toLowerCase().indexOf(m);if(p>=0&&n.parentNode.tagName!='TEXTAREA'){const g=document.createRange();g.setStart(n,p);g.setEnd(n,p+m.length);const el=document.createElement('mark');g.surroundContents(el);el.scrollIntoView({block:'center'});return}}}
  scrollTo(0,pos[h]||0);
 }
+/* verb lab: pick tense, aspect, voice and sentence type; the sentence assembles itself */
+const IRR={};'arise arose arisen,bear bore born,beat beat beaten,become became become,begin began begun,bend bent,bet,bid,bind bound,bite bit bitten,bleed bled,blow blew blown,break broke broken,breed bred,bring brought,broadcast,build built,burst,buy bought,catch caught,choose chose chosen,come came come,cost,creep crept,cut,deal dealt,dig dug,do did done,draw drew drawn,drink drank drunk,drive drove driven,eat ate eaten,fall fell fallen,feed fed,feel felt,fight fought,find found,flee fled,fly flew flown,forbid forbade forbidden,forecast,forget forgot forgotten,forgive forgave forgiven,freeze froze frozen,get got,give gave given,go went gone,grow grew grown,hang hung,have had,hear heard,hide hid hidden,hit,hold held,hurt,keep kept,know knew known,lay laid,lead led,leave left,lend lent,let,lie lay lain,light lit,lose lost,make made,mean meant,meet met,pay paid,put,quit,read,ride rode ridden,ring rang rung,rise rose risen,run ran run,say said,see saw seen,seek sought,sell sold,send sent,set,shake shook shaken,shine shone,shoot shot,show showed shown,shrink shrank shrunk,shut,sing sang sung,sink sank sunk,sit sat,sleep slept,slide slid,speak spoke spoken,spend spent,spin spun,split,spread,stand stood,steal stole stolen,stick stuck,sting stung,strike struck,swear swore sworn,sweep swept,swim swam swum,swing swung,take took taken,teach taught,tear tore torn,tell told,think thought,throw threw thrown,understand understood,upset,wake woke woken,wear wore worn,win won,wind wound,write wrote written'.split(',').forEach(x=>{const [a,b=a,c=b]=x.split(' ');IRR[a]=[b,c]});
+const irr=v=>IRR[v]||(()=>{for(const q of['re','un','over','under','mis','out','fore','with','up']){const r=v.slice(q.length);if(v.startsWith(q)&&IRR[r])return IRR[r].map(x=>q+x)}})();
+const DB=/^(admit|commit|occur|prefer|refer|permit|regret|control|patrol|transfer|submit|omit|equip|compel|expel|propel|travel|cancel|label|model|signal|level|quarrel)$/,dbl=v=>DB.test(v)||/^[^aeiou]*[aeiou][bcdfgklmnprstvz]$/.test(v);
+const ed=v=>/e$/.test(v)?v+'d':/[^aeiou]y$/.test(v)?v.slice(0,-1)+'ied':/ic$/.test(v)?v+'ked':dbl(v)?v+v.slice(-1)+'ed':v+'ed';
+const V2=v=>v=='be'?'was':irr(v)?.[0]??ed(v),V3=v=>v=='be'?'been':irr(v)?.[1]??ed(v);
+const ING=v=>v=='be'?'being':/ie$/.test(v)?v.slice(0,-2)+'ying':/[^eoy]e$/.test(v)&&v.length>2?v.slice(0,-1)+'ing':/ic$/.test(v)?v+'king':dbl(v)?v+v.slice(-1)+'ing':v+'ing';
+const S3=v=>({have:'has',do:'does',go:'goes',be:'is'})[v]||(/(s|x|z|ch|sh|o)$/.test(v)?v+'es':/[^aeiou]y$/.test(v)?v.slice(0,-1)+'ies':v+'s');
+const PR=[['I','me'],['you','you'],['he','him'],['she','her'],['we','us'],['they','them']],sg3=p=>p=='he'||p=='she'||p=='it';
+const FIN=(v,t,p)=>v=='will'||v=='would'?v:v=='be'?(t?(p=='I'?'am':sg3(p)?'is':'are'):(p=='I'||sg3(p)?'was':'were')):t==1?(sg3(p)?S3(v):v):V2(v);
+function vforms(v,t,a,pas,p){const ch=[];if(t>1)ch.push([t==3?'would':'will','will']);if(a>1)ch.push(['have','have']);if(a&1)ch.push(['be','prog']);if(pas)ch.push(['be','pass']);ch.push([v,'M']);
+ let need='fin';return ch.map(([b,key])=>{const M=key=='M',w=need=='fin'?FIN(b,t,p):need=='base'?b:need=='v3'?V3(b):ING(b);
+  const f=need=='fin'?(b=='will'||b=='would'?b:b=='be'?(t?'am / is / are':'was / were'):b=='have'?(t?'have / has':'had'):t?'V / V-s':'V2'):need=='base'?(M?'V':b):need=='v3'?(M?'V3':V3(b)):(M?'V-ing':ING(b));
+  need=key=='will'?'base':key=='have'?'v3':key=='prog'?'ing':key=='pass'?'v3':'';return {w,f,key,k:M?'main':'aux'}})}
+function sentence(st){const v=st.v,pas=!!st.pas&&v!='be',[sj,ag]=PR[st.p],obj=st.o.trim(),subj=pas?(obj||'it'):sj,per=pas?(/[^s]s$/.test(obj)?'they':'it'):sj;
+ let vf=vforms(v,st.t,st.a,pas,per);
+ if(st.m&&vf.length==1&&v!='be')vf=[{w:FIN('do',st.t,per),f:st.t?'do / does':'did',key:'do',k:'aux'},{w:v,f:'V',key:'M',k:'main'}];
+ if(st.m==1)vf.splice(1,0,{w:'not',f:'not',key:'not',k:'not'});
+ const S={w:subj,key:'S',k:'subj'},tail=pas?[{w:'by '+ag,key:'BY',k:'by'}]:obj?[{w:obj,key:'O',k:'obj'}]:[];
+ const t=(st.m==2?[vf[0],S,...vf.slice(1),...tail]:[S,...vf,...tail]).map((x,i,a)=>({...x,w:(i?x.w:x.w[0].toUpperCase()+x.w.slice(1))+(i==a.length-1?(st.m==2?'?':'.'):'')}));
+ return {t,vf,pas}}
+const HINT=[['Сделал в прошлом: просто факт','Был в процессе в какой-то момент в прошлом','Сделал раньше другого момента в прошлом','Делал какое-то время до момента в прошлом'],['Обычно, регулярно, всегда: факт','Прямо сейчас, в процессе','Уже сделано, важен результат сейчас','Делается с какого-то момента и до сих пор'],['Сделает в будущем','Будет в процессе в момент в будущем','Сделает к какому-то моменту в будущем','Будет делать какое-то время к моменту в будущем'],['Будущее с точки зрения прошлого: сказал, что сделает','Говорил, что будет в процессе в какой-то момент потом','Говорил, что сделает к какому-то моменту потом','Говорил, что будет делать какое-то время к моменту потом']];
+function tline(t,a){const R=[70,160,250,118][t],wave=(x1,x2)=>{let d=`M${x1} 40`;for(let x=x1;x<x2;x+=10)d+=` q5 ${(x-x1)/10%2?9:-9} 10 0`;return d},dot=(x,r,dl)=>`<circle cx="${x}" cy="40" r="${r}" style="animation-delay:${dl}ms"/>`;
+ const s=a==0?(t==1?[40,100,160,220,280].map((x,i)=>dot(x,6,i*70)).join(''):dot(R,9,0)):a==1?`<path d="${wave(R-40,R+40)}" pathLength="1"/>`:a==2?`<path d="M${R-90} 40 Q${R-45} 2 ${R} 33" pathLength="1"/>${dot(R,6,500)}`:`<path d="${wave(R-100,R)}" pathLength="1"/>${dot(R,6,600)}`;
+ return `<line x1="8" y1="40" x2="306" y2="40" class="ax"/><path d="M300 35l7 5-7 5" class="ax"/><line x1="160" y1="22" x2="160" y2="58" class="now"/><text x="160" y="78">сейчас</text>${t!=1?`<line x1="${R}" y1="24" x2="${R}" y2="56" class="ref"/><text x="${R}" y="${t==3?13:78}">${['в прошлом','','в будущем','позже, чем тогда'][t]}</text>`:''}${t==3?'<line x1="40" y1="28" x2="40" y2="52" class="ref"/><text x="40" y="78">тогда</text>':''}<g class="act">${s}</g>`}
+function paint(tk){const box=$('#sent'),old=new Map([...box.querySelectorAll('.tk:not(.gh)')].map(e=>[e.dataset.key,{r:e.getBoundingClientRect(),w:e.textContent,e}]));
+ box.innerHTML=tk.map(t=>`<span class="tk ${t.k}" data-key="${t.key}">${esc(t.w)}</span>`).join('');
+ if(!old.size||matchMedia('(prefers-reduced-motion:reduce)').matches)return;const nb=box.getBoundingClientRect(),E='cubic-bezier(.2,.8,.2,1)';
+ box.querySelectorAll('.tk').forEach(e=>{const o=old.get(e.dataset.key),r=e.getBoundingClientRect();if(!o)return e.animate([{opacity:0,transform:'translateY(-18px) scale(.6)'},{opacity:1,transform:'none'}],{duration:420,easing:E});
+  const dx=o.r.left-r.left,dy=o.r.top-r.top,ch=o.w!=e.textContent;if(dx||dy||ch)e.animate([{transform:`translate(${dx}px,${dy}px)${ch?' rotateX(90deg)':''}`},{transform:'none'}],{duration:460,easing:E})});
+ old.forEach((o,k)=>{if(box.querySelector(`[data-key="${k}"]`))return;const g=o.e;g.classList.add('gh');g.style.left=o.r.left-nb.left+'px';g.style.top=o.r.top-nb.top+'px';box.append(g);g.animate([{opacity:1},{opacity:0,transform:'translateY(18px) scale(.6)'}],{duration:300,easing:'ease-in'}).onfinish=()=>g.remove()})}
+const SEG=[['p','Кто делает',PR.map(x=>x[0])],['pas','Залог',['Active','Passive']],['t','Время',['Past','Present','Future','Fut. in Past']],['a','Вид',['Simple','Continuous','Perfect','Perf. Cont.']],['m','Тип',['Утверждение','Отрицание','Вопрос']]];
+const CH=[['write','the letter'],['build','the bridge'],['sign','the contract'],['pay','the bill'],['send','the emails'],['make','a decision'],['teach','English'],['go','']];
+function lab(){bar('Конструктор глагола','');move([1]);$('#v').removeAttribute('data-u');document.body.className='lab';
+ const st={v:'write',o:'the letter',p:3,pas:0,t:1,a:2,m:0,...ls.get('lab',{})};
+ $('#v').innerHTML=`<div class="col lab"><div class="stage"><div id="sent" class="sent" aria-live="polite"></div><div id="fx" class="fx"></div><svg id="tl" viewBox="0 0 316 86" aria-hidden="true"></svg><p id="hint"></p></div><div class="ctl"><div class="fl"><label>Глагол<input id="vb" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="done"></label><label>Что / кого<input id="ob" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="done"></label></div><div class="chips">${CH.map(([w,o])=>`<button data-v="${w}" data-o="${o}">${w}</button>`).join('')}</div>${SEG.map(([k,n,o])=>`<div class="sg"><span>${n}</span><div class="seg" data-k="${k}"><i></i>${o.map((x,j)=>`<button data-j="${j}">${x}</button>`).join('')}</div></div>`).join('')}</div></div>`;
+ const vb=$('#vb'),ob=$('#ob');let lt='';vb.value=st.v;ob.value=st.o;
+ const pill=s=>{const b=s.querySelector('[aria-pressed=true]'),i=s.querySelector('i');if(b){i.style.width=b.offsetWidth+'px';i.style.transform=`translateX(${b.offsetLeft}px)`}};
+ const R=()=>{ls.set('lab',st);$$('.seg').forEach(s=>{s.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.j==st[s.dataset.k]));pill(s)});
+  if(/^(can|could|must|may|might|should|shall|will|would|ought)$/.test(st.v)){$('#hint').innerHTML='<span class="warn">Это модальный глагол: у него нет времён и залога. Попробуй другой.</span>';return}
+  const {t,vf,pas}=sentence(st);paint(t);$('#fx').innerHTML=vf.map(x=>`<span class="fk ${x.k}">${esc(x.f)}</span>`).join('<i>+</i>');
+  if(lt!=st.t+''+st.a){lt=st.t+''+st.a;$('#tl').innerHTML=tline(st.t,st.a)}
+  $('#hint').innerHTML=HINT[st.t][st.a]+(st.v=='be'&&st.pas?'<br><span class="warn">У глагола be нет пассива.</span>':pas?(st.a==3||st.a==1&&st.t>1?'<br><span class="warn">Такая пассивная форма почти не встречается.</span>':'<br>Пассив: важно действие, а не тот, кто его делает.'):'')};
+ vb.oninput=()=>{const w=vb.value.trim().toLowerCase().replace(/[^a-z-]/g,'');if(w){st.v=w;R()}};
+ ob.oninput=()=>{st.o=ob.value.replace(/\s+/g,' ').trim().slice(0,40);R()};
+ [vb,ob].forEach(x=>x.onkeydown=e=>{if(e.key=='Enter')x.blur()});
+ $$('.chips button').forEach(b=>b.onclick=()=>{st.v=vb.value=b.dataset.v;st.o=ob.value=b.dataset.o;R()});
+ $$('.seg').forEach(s=>s.onclick=e=>{const b=e.target.closest('button');if(b){st[s.dataset.k]=+b.dataset.j;R()}});
+ R();requestAnimationFrame(()=>requestAnimationFrame(()=>$$('.seg').forEach(s=>s.classList.add('on'))));addEventListener('resize',()=>$$('.seg').forEach(pill));scrollTo(0,0)}
 let lastQ='';
 function search(){bar('Поиск','');move([1]);$('#v').removeAttribute('data-u');$('#v').innerHTML=`<div class="col"><h1 class="mut" style="font-size:20px;margin-bottom:10px" tabindex="-1">По всем трём учебникам</h1><input id="q" type="search" aria-label="Что найти" placeholder="Например, would rather или ипотека"><p id="st" class="mut" style="padding:14px 0 4px" aria-live="polite"></p><div id="hs"></div></div>`;scrollTo(0,0);
  const q=$('#q');q.value=lastQ;let t,ix;const run=async()=>{lastQ=q.value;const m=q.value.trim().toLowerCase();if(m.length<2){$('#st').textContent='';$('#hs').innerHTML='';return}

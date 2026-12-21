@@ -6,7 +6,7 @@ Grammar book 2, Grammar book 3 и IT and Finance в виде веб-прилож
 
 ## Приложение для Android
 
-**[Скачать APK](https://github.com/anton111soharev42-ctrl/english-books/releases/latest/download/EnglishBooks.apk)** · [все версии](https://github.com/anton111soharev42-ctrl/english-books/releases)
+**[Скачать APK](https://github.com/anton111soharev42-ctrl/english-books/raw/main/download/EnglishBooks.apk)**
 
 1. Открой ссылку на телефоне и скачай файл.
 2. Открой его и разреши установку из этого источника (Android 7 и новее).

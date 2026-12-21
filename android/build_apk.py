@@ -389,7 +389,7 @@ def main(site, icon, keydir, out):
     files.append(('resources.arsc', resources_arsc('res/drawable/icon.png')))
     files.append(('res/drawable/icon.png', open(icon, 'rb').read()))
     for root, dirs, names in os.walk(site):
-        dirs[:] = sorted(d for d in dirs if not d.startswith('.') and d != 'android')
+        dirs[:] = sorted(d for d in dirs if not d.startswith('.') and d not in ('android', 'download'))
         for n in sorted(names):
             if n in SKIP or n.startswith('.'):
                 continue

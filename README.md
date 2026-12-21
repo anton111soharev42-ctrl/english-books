@@ -4,6 +4,16 @@ Grammar book 2, Grammar book 3 и IT and Finance в виде веб-прилож
 
 **Открыть:** https://anton111soharev42-ctrl.github.io/english-books/
 
+## Приложение для Android
+
+**[Скачать APK](https://github.com/anton111soharev42-ctrl/english-books/releases/latest/download/EnglishBooks.apk)** · [все версии](https://github.com/anton111soharev42-ctrl/english-books/releases)
+
+1. Открой ссылку на телефоне и скачай файл.
+2. Открой его и разреши установку из этого источника (Android 7 и новее).
+3. Приложение работает без интернета: все учебники и аудио внутри.
+
+На сайте с Android-телефона эта же кнопка есть на главной странице.
+
 ## Как поставить на айфон
 
 1. Открой ссылку в Safari.
@@ -14,4 +24,4 @@ Grammar book 2, Grammar book 3 и IT and Finance в виде веб-прилож
 
 ## Как устроено
 
-Статический сайт без сборки: `index.html` (интерфейс), `g2.json`, `g3.json`, `fin.json` (тексты учебников), `sw.js` (работа без интернета).
+Статический сайт без сборки: `index.html` (интерфейс), `g2.json`, `g3.json`, `fin.json` (тексты учебников), `sw.js` (работа без интернета), `audio/` (записи к заданиям), `android/` (сборка APK, см. `android/README.md`).
